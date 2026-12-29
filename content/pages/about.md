@@ -1,34 +1,30 @@
 Title: About
 Slug: about
+Summary: Volkan Çiçek is a Senior AI Engineer and Data Scientist in Istanbul who builds LLM systems at Logo Yazılım and runs them in production.
 
 # About Me
 
-Hi, I'm **Volkan Çiçek** — a Senior AI Engineer & Data Scientist based in Istanbul, Turkey.
+I'm **Volkan Çiçek**, a Senior AI Engineer and Data Scientist in Istanbul. I build LLM systems at [Logo Yazılım](https://www.logo.com.tr/) and run them in production.
 
-I have a Mathematics background and 5+ years of experience designing scalable AI solutions. Currently, I'm pursuing my Master's in Artificial Intelligence at Gebze Technical University.
+## What I Work On
 
-## What I Do
+- **Text-to-SQL.** I own Logo AI Asistan, which lets customers query their own ERP data in Turkish.
+- **LLM infrastructure.** I built the company's own LLM platform on two NVIDIA DGX Spark nodes, and I run it. More than 150 people use it every month.
+- **Agents.** I write agent skills and MCP servers, mostly for colleagues outside engineering.
+- **Data pipelines.** I own the Airflow ETL behind licence, usage and churn reporting for Logo's cloud products.
 
-I work at the intersection of **Generative AI**, **LLMs**, **RAG systems**, and **MLOps** — turning complex AI ideas into production-ready solutions.
+## Path
 
-At [Logo Yazılım](https://www.logo.com.tr/), I lead initiatives in:
+- **2025 to now:** Senior Data Scientist, Logo Yazılım
+- **2021 to 2025:** Data Scientist, Logo Yazılım. Anomaly detection and forecasting, OCR for Turkish documents, and the team's first generative AI projects.
+- **2025 to now:** MSc in Artificial Intelligence, Gebze Technical University
+- **2018 to 2022:** BSc in Mathematics, Gebze Technical University
 
-- **Generative AI** — Intelligent chatbots, text-to-SQL engines, RAG systems
-- **AIOps** — Anomaly detection and forecasting on large-scale time-series data
-- **MLOps** — End-to-end ML pipelines from prototype to production
-- **Computer Vision** — OCR pipelines, real-time video analysis
+The [CV](/cv.pdf) has the full list.
 
-## Tech Stack
+## What I Write About
 
-**AI & ML:** PyTorch, TensorFlow, LangChain, LlamaIndex, HuggingFace Transformers
-
-**Cloud & MLOps:** Azure ML, AWS, Docker, Kubernetes, Airflow, MLflow
-
-**Languages:** Python, SQL
-
-## Writing
-
-This blog is where I share thoughts on AI, machine learning, and software engineering — lessons learned, experiments, and things I find interesting.
+Agents, LLM infrastructure, and building software with AI, mostly in Turkish. I write about what I tried, where I got stuck and what changed my mind.
 
 ## Connect
 
