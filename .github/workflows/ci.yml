@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Nothing by default; each job states the one permission it needs.
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Only a superseded pull-request run is cancelled, so every commit on main keeps its own result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # A dependency change committed without its lockfile update fails instead of silently re-resolving.
+  UV_LOCKED: "1"
+
+jobs:
+  hooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - run: uv run prek run --all-files --show-diff-on-failure
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Type check
+        run: |
+          uv run ty check
+          uv run pyright
+
+      # The command Cloudflare Pages runs to deploy the site.
+      - name: Build
+        run: uv run pelican content -s publishconf.py --fatal warnings
+
+      # A diagram that lost its script still builds without a warning and shows readers its source text.
+      - name: Check that every post with a diagram loads mermaid
+        run: |
+          grep -l '^```mermaid' content/posts/*.md | while read -r post; do
+            grep -q 'mermaid-init.js' "output/blog/$(sed -n 's/^Slug: *//p' "$post").html"
+          done
+
+  zizmor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          # Findings fail the job and print in its log; uploading them would need security-events: write.
+          advanced-security: false
