@@ -17,4 +17,4 @@ uv run pelican content -s publishconf.py --fatal warnings
 
 `uv run prek install` once makes the first of them run on every commit. CI also checks that every post with a diagram loads the script that draws it.
 
-`main` takes changes only through a pull request that is squash merged, and Cloudflare Pages then deploys it. Every pull request gets a preview deployment, which is the place to look at a change before it goes live.
+`main` takes changes only through a pull request that is squash merged, and Cloudflare Pages then deploys it. Every pull request gets a preview deployment, which is the place to look at a change before it goes live. Open the "Preview URL" from the Cloudflare comment, not the branch one: the page loads its files from that address only.
