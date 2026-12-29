@@ -38,12 +38,6 @@ EXTRA_PATH_METADATA = {
 # Projects page. Entry schema, status vocabulary and ordering rule: see STANDARDS.md.
 PROJECTS = (
     {
-        "name": "Voice Dub Studio",
-        "description": "AI-powered voice dubbing and translation platform for video content.",
-        "url": "https://voicedubstudio.com",
-        "status": "active",
-    },
-    {
         "name": "keyexec",
         "description": "Keeps MCP server tokens in the OS credential store and injects them only at launch, so they never sit in a config file in plaintext.",
         "url": "https://github.com/volkanncicek/keyexec",
