@@ -25,6 +25,8 @@ dev = [
 # A site that is built, never installed: uv only manages its environment.
 [tool.uv]
 package = false
+# Pelican 4.12 caps Pygments below 2.20, the release that fixes CVE-2026-4539. Drop this once Pelican allows it.
+override-dependencies = ["pygments>=2.20"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "PTH", "FURB", "RUF", "C4", "TID", "DTZ"]
