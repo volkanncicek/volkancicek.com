@@ -77,8 +77,6 @@ flowchart TB
     end
 ```
 
-
-
 ## 128 GB'ın Matematiği: Havuzu Taşıran Son Gigabayt
 
 Şimdi baştaki tuzağa dönelim. Unified memory'de vLLM'in `--gpu-memory-utilization` parametresi klasik anlamını yitiriyor: GPU'ya değil, *ortak havuza* ne kadar el koyacağını söylüyorsunuz. Çoğu rehber 0.85-0.90 önerir; tek başına vLLM koşturuyorsanız doğru. Ama aynı kutuda Ollama da yaşayacaksa hesap değişiyor:

@@ -41,7 +41,7 @@ Bunu mümkün kılan üç şey var.
 Modern agent sistemleri genellikle üç katmandan oluşur: bir planlama bileşeni (görevi alt adımlara ayıran), bir yürütme katmanı (araçları kullanan) ve bir değerlendirme döngüsü (çıktıyı kontrol eden, gerekirse yönü değiştiren). Bu yapının teorik temelini [ReAct (Yao ve ark., 2022)](https://arxiv.org/abs/2210.03629) ve [Reflexion (Shinn ve ark., 2023)](https://arxiv.org/abs/2303.11366) gibi öncü çalışmalar attı; akıl yürütme ve eylemin iç içe geçtiği bir döngü olmadan sistem ne kadar araçlı olursa olsun agent değildir.
 
 | | Chatbot | Agent |
-|---|---|---|
+| --- | --- | --- |
 | Kim başlatır? | Her adımda insan | İnsan sadece hedefi verir |
 | Hafıza | Sohbet biter, sıfırlanır | Adımlar arası taşınır |
 | Araç kullanımı | Yok | Dosya, API, kod, arama |

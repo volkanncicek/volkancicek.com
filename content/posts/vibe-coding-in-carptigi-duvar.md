@@ -71,7 +71,7 @@ Bu hatalar çoğunlukla "happy path"te gizlenir. AI girdiler temizken, varsayım
 Legacy sistemlerde yapay zekayı "yeni kod yazan asistan" olarak konumlandırmak yanlış seçim. Ama bu "kullanma" demek değil.
 
 | Yanlış: "Yeni kod yazan asistan" | Doğru: "Arkeolog" |
-|---|---|
+| --- | --- |
 | "Bu spagetti kodu refactor et" | "Bu fonksiyon hangi tabloları etkiliyor?" |
 | Direkt modernizasyon | Önce test ağı kur |
 | AI kodu değiştirir | AI mevcut davranışı belgeler |

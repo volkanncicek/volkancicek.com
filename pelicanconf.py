@@ -1,4 +1,5 @@
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 AUTHOR = "Volkan Çiçek"
 SITENAME = "Volkan Çiçek"
@@ -11,21 +12,17 @@ PATH = "content"
 OUTPUT_PATH = "output/"
 THEME = "./theme"
 
-# Content paths
 PAGE_PATHS = ["pages"]
 ARTICLE_PATHS = ["posts"]
 
 TIMEZONE = "Europe/Istanbul"
 DEFAULT_LANG = "en"
-CURRENT_YEAR = datetime.now().year
+CURRENT_YEAR = datetime.now(ZoneInfo(TIMEZONE)).year
 
-# Contact
 EMAIL = "volkanciicek@gmail.com"
 
-# Intro text for homepage
 INTRO_TEXT = "Senior AI Engineer & Data Scientist with a Mathematics background. I work at the intersection of Generative AI, LLMs, RAG systems, and MLOps — turning complex AI ideas into production-ready solutions."
 
-# Static files (CV, etc.)
 STATIC_PATHS = ["images", "extra"]
 EXTRA_PATH_METADATA = {
     "extra/cv.pdf": {"path": "cv.pdf"},
@@ -47,6 +44,12 @@ PROJECTS = (
         "status": "active",
     },
     {
+        "name": "keyexec",
+        "description": "Keeps MCP server tokens in the OS credential store and injects them only at launch, so they never sit in a config file in plaintext.",
+        "url": "https://github.com/volkanncicek/keyexec",
+        "status": "active",
+    },
+    {
         "name": "claude-code-workspaces",
         "description": "Save, restore and manage Claude Code sessions as named workspaces. Windows Terminal native.",
         "url": "https://github.com/volkanncicek/claude-code-workspaces",
@@ -64,60 +67,41 @@ PROJECTS = (
         "url": "https://github.com/volkanncicek/xiaomi-lightbar",
         "status": "active",
     },
-    {
-        "name": "Input Lock",
-        "description": "A desktop app that temporarily locks your keyboard and mouse input. Perfect for cleaning breaks or preventing accidental input.",
-        "url": "https://github.com/volkanncicek/input-lock",
-        "status": "completed",
-    },
 )
 
-# URL settings — extensionless URLs, .html save paths (Cloudflare Pages serves both)
-# Internal links / canonical / sitemap use the URL form that returns 200 directly,
-# avoiding the 308 redirect Cloudflare Pages applies to *.html requests.
+# URL settings — extensionless URLs, .html save paths (Cloudflare Pages serves both). Internal links / canonical / sitemap use the URL form that returns 200 directly, avoiding the 308 redirect Cloudflare Pages applies to *.html requests.
 ARTICLE_URL = "blog/{slug}"
 ARTICLE_SAVE_AS = "blog/{slug}.html"
 PAGE_URL = "pages/{slug}"
 PAGE_SAVE_AS = "pages/{slug}.html"
 
-# Tag/category hub pages — generated with extensionless URLs matching the article
-# URL pattern (no .html suffix → no Cloudflare 308 redirect when pills are clicked).
-# These pages get `noindex` via the robots meta tag in head.html (rendered when the
-# page is `category` or `tag`) so Google ignores them while post counts are thin.
-# Re-evaluate once each tag/category has 5+ substantial posts: remove the noindex
-# branch in head.html and the `^tag/`/`^category/` lines in SITEMAP.exclude below.
+# Tag and category pages use extensionless URLs like the articles, so a click on a pill does not go through Cloudflare's 308 redirect. head.html marks them `noindex` and SITEMAP leaves them out while they hold too few posts; BACKLOG.md says when that ends.
 CATEGORY_URL = "category/{slug}"
 CATEGORY_SAVE_AS = "category/{slug}.html"
 TAG_URL = "tag/{slug}"
 TAG_SAVE_AS = "tag/{slug}.html"
 AUTHOR_SAVE_AS = ""
 
-# Direct templates — archives kept as the single navigable index; categories/tags
-# cloud pages dropped (they link to the now-disabled per-item pages).
+# Direct templates — archives kept as the single navigable index; categories/tags cloud pages dropped (they link to the now-disabled per-item pages).
 DIRECT_TEMPLATES = ["index", "archives", "projects"]
 ARCHIVES_URL = "archives"
 ARCHIVES_SAVE_AS = "archives.html"
 PROJECTS_URL = "projects"
 PROJECTS_SAVE_AS = "projects.html"
 
-# Custom template pages (örn. 404)
+# Templates rendered straight to a page of their own
 TEMPLATE_PAGES = {
     "404.html": "404.html",
 }
 
-# Menu settings
-DISPLAY_PAGES_ON_MENU = True
-DISPLAY_CATEGORIES_ON_MENU = False
-MENUITEMS = ()
-
-# Feed generation (şimdilik kapalı)
+# Feeds are off in development; publishconf.py turns the Atom ones on
 FEED_ALL_ATOM = None
 CATEGORY_FEED_ATOM = None
 TRANSLATION_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 
-# Social widget - Sosyal medya hesaplarınız
+# Social profiles linked from the footer and the JSON-LD
 SOCIAL = (
     ("GitHub", "https://github.com/volkanncicek"),
     ("LinkedIn", "https://linkedin.com/in/volkanncicek"),
@@ -130,26 +114,17 @@ TWITTER_USERNAME = "volkanncicek"
 # Open Graph locale (e.g. "en_US", "tr_TR")
 OG_LOCALE = "en_US"
 
-# Search engine verification — sadece content="..." kısmındaki string'i koy
+# Search engine verification: only the string inside content="..."
 # Google Search Console → Settings → Ownership verification → HTML tag
 GOOGLE_SITE_VERIFICATION = ""
-# Bing Webmaster Tools → Site → Verify Ownership → Meta tag (gerekirse)
+# Bing Webmaster Tools → Site → Verify Ownership → Meta tag
 BING_SITE_VERIFICATION = ""
 
-# Sayfa başına makale sayısı
 DEFAULT_PAGINATION = 10
 
-# Summary settings
-SUMMARY_MAX_LENGTH = 50
-
-# Cache settings (development için kapalı)
-CACHE_CONTENT = False
-LOAD_CONTENT_CACHE = False
-
-# Uncomment following line if you want document-relative URLs when developing
+# Document-relative URLs, so the local build works from any address
 RELATIVE_URLS = True
 
-# Plugins
 PLUGIN_PATHS = ["plugins"]
 PLUGINS = [
     "sitemap",
@@ -160,14 +135,9 @@ PLUGINS = [
     "plugins.merlican",
 ]
 
-# Image derivatives. Source images stay untouched in content/images/<slug>/; the
-# variants below are generated into output/images/<slug>/derivatives/<transform>/.
-# See STANDARDS.md for which transform to put on which image.
+# Image derivatives. Source images stay untouched in content/images/<slug>/; the variants below are generated into output/images/<slug>/derivatives/<transform>/. See STANDARDS.md for which transform to put on which image.
 #
-# "article" feeds the body of a post. The prose column is 672px wide, so 672w
-# covers 1x and 1344w covers 2x displays; WebP because every browser that matters
-# reads it. "og" feeds the social preview, and deliberately stays JPEG: several
-# social scrapers still do not decode WebP.
+# "article" feeds the body of a post. The prose column is 672px wide, so 672w covers 1x and 1344w covers 2x displays; WebP because every browser that matters reads it. "og" feeds the social preview, and deliberately stays JPEG: several social scrapers still do not decode WebP.
 IMAGE_PROCESS = {
     "article": {
         "type": "responsive-image",
@@ -186,8 +156,7 @@ IMAGE_PROCESS = {
     },
 }
 
-# Rewrite the `Image:` frontmatter field to its processed derivative, so the
-# og:image and twitter:image tags in head.html point at the smaller file.
+# Rewrite the `Image:` frontmatter field to its processed derivative, so the og:image and twitter:image tags in head.html point at the smaller file.
 IMAGE_PROCESS_METADATA = {"image": "og"}
 
 MARKDOWN = {
@@ -202,14 +171,9 @@ MARKDOWN = {
 # Typography enhancements (smart quotes, etc.)
 TYPOGRIFY = True
 
-# Analytics
 GOAT_COUNTER = "volkancicek"
 
-# Sitemap settings — keep only content URLs (homepage, about page, blog posts).
-# Plugin matches `exclude` regex against path-relative URLs (no leading slash for
-# direct templates) and against obj.url for articles/pages. Nav-only index pages
-# (archives, projects) are reached via internal links from every page — they
-# don't need to be in the sitemap.
+# Sitemap settings — keep only content URLs (homepage, about page, blog posts). Plugin matches `exclude` regex against path-relative URLs (no leading slash for direct templates) and against obj.url for articles/pages. Nav-only index pages (archives, projects) are reached via internal links from every page — they don't need to be in the sitemap.
 SITEMAP = {
     "format": "xml",
     "priorities": {"articles": 0.7, "indexes": 0.5, "pages": 0.8},

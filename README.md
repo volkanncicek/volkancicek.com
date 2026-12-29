@@ -12,9 +12,8 @@ Personal website and blog built with [Pelican](https://getpelican.com/).
 ### Setup
 
 ```bash
-# Create virtual environment and install dependencies
-uv venv
-uv pip install -r requirements.txt
+# Create the virtual environment and install the locked dependencies
+uv sync
 ```
 
 ### Development
@@ -22,9 +21,6 @@ uv pip install -r requirements.txt
 ```bash
 # Start development server with live reload
 uv run pelican --listen --autoreload
-
-# Or using invoke tasks
-uv run invoke livereload
 ```
 
 The site will be available at `http://localhost:8000`.
@@ -41,7 +37,7 @@ uv run pelican content -s publishconf.py
 
 ## Project Structure
 
-```
+```text
 volkancicek.com/
 ├── content/
 │   ├── extra/          # Copied verbatim to site root (robots.txt, cv.pdf, favicons, _headers)
@@ -60,7 +56,8 @@ volkancicek.com/
 ├── output/             # Generated site (git ignored)
 ├── pelicanconf.py      # Development config
 ├── publishconf.py      # Production config
-└── requirements.txt    # Python dependencies
+├── pyproject.toml      # Dependencies and tool settings
+└── uv.lock             # The exact versions every build installs
 ```
 
 ## Writing Content
@@ -110,7 +107,7 @@ Your content here...
 DNS records (Cloudflare → DNS → Records):
 
 | Type | Name | Content | Proxy | Purpose |
-|------|------|---------|-------|---------|
+| ------ | ------ | --------- | ------- | --------- |
 | CNAME | `volkancicek.com` | `volkancicek.pages.dev` | Proxied | Apex → Cloudflare Pages origin |
 | CNAME | `www` | `volkancicek.com` | Proxied | Caught by Redirect Rule → apex (see below) |
 | TXT | `volkancicek.com` | `v=spf1 -all` | DNS only | SPF: no server is authorised to send mail from this domain |
@@ -126,24 +123,25 @@ The DMARC record deliberately carries no `rua`/`ruf` reporting addresses. It use
 
 - **Project name:** `volkancicek` (origin at `volkancicek.pages.dev`)
 - **Connected repo:** [`volkanncicek/volkancicek.com`](https://github.com/volkanncicek/volkancicek.com) (branch: `main`)
-- **Auto-deploy:** every push to `main` triggers a build via Cloudflare Pages' GitHub integration (no GitHub Actions involved on this repo).
+- **Auto-deploy:** every push to `main` triggers a production build and every other branch a preview build, via Cloudflare Pages' GitHub integration. GitHub Actions only runs the checks.
 - **Build settings:**
 
 | Setting | Value |
-|---------|-------|
+| --------- | ------- |
 | Build system version | `3` |
-| Build command | `pip install pelican[markdown] && pelican content -s publishconf.py` |
+| Build command | `pip install uv && uv run --locked --no-dev pelican content -s publishconf.py --fatal warnings` |
+| Build variable | `SKIP_DEPENDENCY_INSTALL` = `1` |
 | Build output directory | `output` |
 | Root directory | `/` |
 
-Before the build command runs, Pages installs `requirements.txt` itself, with the Python version taken from `.python-version`; no `PYTHON_VERSION` variable is set on the project. The `pip install` at the front of the build command is therefore a no-op. A failed build is not deployed, so every push to `main` is build-checked without a separate CI workflow.
+Pages does not ship uv, so the build command installs it, and uv then installs exactly what `uv.lock` pins on the Python that `.python-version` names. `SKIP_DEPENDENCY_INSTALL` stops Pages from running an install of its own first. A failed build is not deployed, so the live site stays on the last good one.
 
 ### Zone settings that matter
 
 Most of the zone runs on defaults. These are the ones that were changed deliberately or that must not drift:
 
 | Setting | Value | Why |
-|---|---|---|
+| --- | --- | --- |
 | SSL/TLS mode | `Full (strict)` | Validates the origin certificate rather than merely encrypting to it |
 | Minimum TLS version | `1.2` | The default is 1.0; TLS 1.0 and 1.1 are deprecated |
 | **Rocket Loader** | **Off** | Leave it off. It rewrites page scripts and injects an inline one, which `script-src 'self'` blocks — a silent breakage with no build error |
@@ -202,4 +200,4 @@ Privacy-friendly, cookieless web analytics via [GoatCounter](https://www.goatcou
 
 ## License
 
-Content © Volkan Çiçek. All rights reserved.
+Content © Volkan Çiçek, all rights reserved. The theme, the plugins and the rest of the code are under the MIT License; `LICENSE` draws the line between the two.

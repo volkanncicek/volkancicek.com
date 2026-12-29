@@ -49,7 +49,7 @@ Vibe coding'de bir insan vardır ve karşısında tek bir model. İnsan prompt y
 Agentic engineering'de bu tablo değişir. Tek bir modelin yerini birden fazla özelleşmiş ajan alır: planlama yapan bir ajan, kodu uygulayan bir ajan, test yazan ve çalıştıran bir ajan, hataları yakalayan bir ajan. Bunlar birbirleriyle iletişim kurar, koordine olur, iterasyon yapar. İnsan mühendis ise stratejik yönü belirler, mimari kararları alır ve kritik noktalarda (production'a merge etme, veritabanı şeması değiştirme, güvenlik sınırları gibi) çıktıyı onaylar. Sektör bu onay mekanizmasını artık standart bir terimle tanımlıyor: **Human-in-the-Loop (HITL)**. Ajanlar özerk koşar, ama ağır kararlar hala insandan geçer. Bu bir darboğaz değil mi? Onay noktalarının sayısı ve ağırlığı göreve göre ayarlandığında hayır; her HITL geçidi bir sürtünme değil, bir kalite filtresidir.
 
 | | Vibe Coding | Agentic Engineering |
-|---|---|---|
+| --- | --- | --- |
 | Arayüz | Chatbot penceresi | Ajan pipeline'ı |
 | Hafıza | Her sohbette sıfırlanır | Adımlar arası taşınır |
 | Model | RLHF kısıtlı chatbot | Ham modele yakın |

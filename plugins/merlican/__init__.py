@@ -1,1 +1,1 @@
-from .merlican import register
+from .merlican import register as register
