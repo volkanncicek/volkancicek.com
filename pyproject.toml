@@ -25,3 +25,13 @@ dev = [
 # A site that is built, never installed: uv only manages its environment.
 [tool.uv]
 package = false
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "PTH", "FURB", "RUF", "C4", "TID", "DTZ"]
+# The formatter owns line width; a comment or a description is one line however long.
+ignore = ["E501"]
+# Turkish text uses the dotless i, which ruff otherwise reports as a lookalike of i.
+allowed-confusables = ["ı"]
+
+[tool.pyright]
+include = ["pelicanconf.py", "publishconf.py", "plugins"]

@@ -9,6 +9,7 @@ import html
 import re
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from markdownify import ATX
 from markdownify import markdownify as md
@@ -24,10 +25,7 @@ _HEADING_LINE = re.compile(r"^#{1,5}(?= )", re.MULTILINE)
 def _plain_text(value) -> str:
     """Reduce a rendered title to plain text.
 
-    Titles reach this plugin after TYPOGRIFY has run, so they carry markup the rest
-    of the site wants but this file does not: `<span class="caps">NVIDIA</span>`,
-    `&nbsp;`, `&#8217;`. llms.txt exists to hand crawlers clean text, so strip the
-    tags and decode the entities.
+    Titles reach this plugin after TYPOGRIFY has run, so they carry markup the rest of the site wants but this file does not: `<span class="caps">NVIDIA</span>`, `&nbsp;`, `&#8217;`. llms.txt exists to hand crawlers clean text, so strip the tags and decode the entities.
     """
     return html.unescape(_HTML_TAG.sub("", str(value))).strip()
 
@@ -42,7 +40,7 @@ class LLMSGenerator:
         self.siteurl = settings.get("SITEURL", "")
         self.sitename = settings.get("SITENAME", "My Site")
         self.site_description = settings.get("SITE_DESCRIPTION", "")
-        self.now = datetime.now()
+        self.now = datetime.now(ZoneInfo(settings["TIMEZONE"]))
 
     def generate_output(self, writer):
         """Generate the llms.txt output file."""
@@ -59,8 +57,7 @@ class LLMSGenerator:
             lines.append(about_content)
             lines.append("")
 
-        # About is rendered in full above, so it is not repeated here. Filter first:
-        # testing `pages` instead left an empty "## Pages" heading behind.
+        # About is rendered in full above, so it is not repeated here. Filter first: testing `pages` instead left an empty "## Pages" heading behind.
         other_pages = [p for p in pages if p.slug != "about"]
         if other_pages:
             lines.append("## Pages")
@@ -91,22 +88,17 @@ class LLMSGenerator:
         if not about_page:
             return ""
 
-        # ATX headings (`## X`) rather than markdownify's underlined default, which
-        # renders as a bare `========` line once the surrounding structure is gone.
+        # ATX headings (`## X`) rather than markdownify's underlined default, which renders as a bare `========` line once the surrounding structure is gone.
         content = md(about_page.content, heading_style=ATX).strip()
 
-        # Collapse only what is genuinely excess. Joining on whitespace, as this used
-        # to, flattened the whole page into a single unreadable line.
+        # Collapse only what is genuinely excess. Joining on whitespace, as this used to, flattened the whole page into a single unreadable line.
         content = _TRAILING_SPACE.sub("\n", content)
         content = _BLANK_RUN.sub("\n\n", content)
 
-        # The page opens with its own "About Me" H1, which would sit under the "##
-        # About" heading this plugin already wrote.
+        # The page opens with its own "About Me" H1, which would sit under the "## About" heading this plugin already wrote.
         content = _LEADING_HEADING.sub("", content).strip()
 
-        # Demote what is left by one level. The page's own H2s would otherwise rank
-        # equal to this file's "## About" and "## Blog Posts", reading as site
-        # sections rather than parts of the about page.
+        # Demote what is left by one level. The page's own H2s would otherwise rank equal to this file's "## About" and "## Blog Posts", reading as site sections rather than parts of the about page.
         return _HEADING_LINE.sub(r"#\g<0>", content)
 
     def _format_entry(self, item: contents.Content) -> str:
@@ -123,7 +115,7 @@ class LLMSGenerator:
         description = md(description).strip().replace("\n", " ")
         description = _BLANK_RUN.sub(" ", description)
 
-        title = _plain_text(item.title)
+        title = _plain_text(item.metadata["title"])
 
         # Handle external URLs (e.g., starting with http)
         if url.startswith("http"):
