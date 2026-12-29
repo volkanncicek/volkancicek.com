@@ -71,8 +71,6 @@
    processed derivative and resolves the URL itself (see IMAGE_PROCESS_METADATA). #}
 {% if article and article.image %}
 <meta property="og:image" content="{{ article.image }}">
-{% elif SITELOGO %}
-<meta property="og:image" content="{{ SITEURL }}/{{ SITELOGO }}">
 {% else %}
 <meta property="og:image" content="{{ SITEURL }}/og-image.png">
 {% endif %}
@@ -98,8 +96,6 @@
 {% endif %}
 {% if article and article.image %}
 <meta name="twitter:image" content="{{ article.image }}">
-{% elif SITELOGO %}
-<meta name="twitter:image" content="{{ SITEURL }}/{{ SITELOGO }}">
 {% else %}
 <meta name="twitter:image" content="{{ SITEURL }}/og-image.png">
 {% endif %}

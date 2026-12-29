@@ -78,4 +78,4 @@ The active plugin list is `PLUGINS` in `pelicanconf.py` — read it for what is 
 
 ## Deployment
 
-`main` takes changes only through a squash-merged pull request, and Cloudflare Pages builds each merge with output directory `output`; the build settings are in `README.md` > Hosting. The checks to run first are in `CONTRIBUTING.md`. Never commit `output/`: it is the build artifact and is git-ignored.
+`main` takes changes only through a squash-merged pull request, and Cloudflare Pages builds each merge with output directory `output`; the build settings are in `docs/infrastructure.md`. The checks to run first are in `CONTRIBUTING.md`. Never commit `output/`: it is the build artifact and is git-ignored.

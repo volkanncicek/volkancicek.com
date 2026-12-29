@@ -28,6 +28,7 @@ EXTRA_PATH_METADATA = {
     "extra/cv.pdf": {"path": "cv.pdf"},
     "extra/robots.txt": {"path": "robots.txt"},
     "extra/_headers": {"path": "_headers"},
+    "extra/_redirects": {"path": "_redirects"},
     "extra/favicon.ico": {"path": "favicon.ico"},
     "extra/favicon-16x16.png": {"path": "favicon-16x16.png"},
     "extra/favicon-32x32.png": {"path": "favicon-32x32.png"},
