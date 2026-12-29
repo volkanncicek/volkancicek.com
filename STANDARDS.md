@@ -30,7 +30,7 @@ Each rule exists because breaking it caused a real defect, and the defect is nam
 
 ## Content and images
 
-**Post frontmatter carries `Title`, `Date`, `Category`, `Tags`, `Slug`, `Summary`.** `Slug` is mandatory and ASCII: without it Pelican derives one from a Turkish title and the URL pattern breaks. `Image` is optional and adds a social preview.
+**Post frontmatter carries `Title`, `Date`, `Category`, `Tags`, `Slug`, `Summary`.** `Slug` is mandatory and ASCII: without it Pelican derives one from a Turkish title and the URL pattern breaks. A Turkish post also carries `Lang: tr`, because the site itself is declared English and the page would otherwise tell browsers and search engines the wrong language. `Image` is optional and adds a social preview.
 
 **Source images live at `content/images/<slug>/`** and are committed at full resolution. Never hand-optimise a source image; commit what came out of the camera or the export and let the build shrink it.
 

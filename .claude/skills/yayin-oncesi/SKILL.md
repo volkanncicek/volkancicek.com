@@ -20,7 +20,7 @@ uv run pelican content -s publishconf.py
 
 ## 2. Frontmatter tam mı
 
-Zorunlu alanlar: `Title`, `Date`, `Category`, `Tags`, `Slug`. `Slug` eksikse Pelican Türkçe karakterlerden bozuk URL üretir.
+Zorunlu alanlar: `Title`, `Date`, `Category`, `Tags`, `Slug`; Türkçe yazıda ayrıca `Lang: tr`. `Slug` eksikse Pelican Türkçe karakterlerden bozuk URL üretir.
 
 `Image` alanı eksikse **LinkedIn önizlemesi sitenin jenerik görseline düşer.** Yazının kendi görseli yoksa yazara sor: görsel üretilsin mi, yoksa bilerek mi boş bırakıldı?
 
