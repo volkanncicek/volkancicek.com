@@ -2,7 +2,6 @@
 
 ## Next
 
-- [ ] **Rewrite the about page from the current CV.** The page still lists areas and a tech stack from before the LLM platform, the evaluation work and the agent tooling. A draft is in the local `site-notes.local.md`. Next: settle its text and open a pull request.
 - [ ] **Show the reading time on posts.** A plugin and one line in `article.html`. Next: check that `pelican-readtime` is maintained and runs on the pinned Python, then add it.
 
 ## Later
