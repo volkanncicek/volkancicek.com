@@ -1,8 +1,6 @@
-Title: About
+Title: About Volkan Çiçek
 Slug: about
 Summary: Volkan Çiçek is a Senior AI Engineer and Data Scientist in Istanbul who builds LLM systems at Logo Yazılım and runs them in production.
-
-# About Me
 
 I'm **Volkan Çiçek**, a Senior AI Engineer and Data Scientist in Istanbul. I build LLM systems at [Logo Yazılım](https://www.logo.com.tr/) and run them in production.
 

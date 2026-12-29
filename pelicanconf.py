@@ -4,9 +4,8 @@ from zoneinfo import ZoneInfo
 AUTHOR = "Volkan Çiçek"
 SITENAME = "Volkan Çiçek"
 SITEURL = ""
-SITE_DESCRIPTION = (
-    "Senior AI Engineer & Data Scientist specializing in Generative AI, LLMs, and MLOps"
-)
+JOB_TITLE = "Senior AI Engineer & Data Scientist"
+SITE_DESCRIPTION = f"{AUTHOR} is a {JOB_TITLE} in Istanbul. Notes on LLM systems in production, AI agents and self-hosted inference."
 
 PATH = "content"
 OUTPUT_PATH = "output/"
@@ -21,7 +20,7 @@ CURRENT_YEAR = datetime.now(ZoneInfo(TIMEZONE)).year
 
 EMAIL = "volkanciicek@gmail.com"
 
-INTRO_TEXT = "Senior AI Engineer & Data Scientist with a Mathematics background. I work at the intersection of Generative AI, LLMs, RAG systems, and MLOps — turning complex AI ideas into production-ready solutions."
+INTRO_TEXT = f"{JOB_TITLE} at Logo Yazılım. I build LLM systems and run them in production: text-to-SQL, agents, and the GPU platform behind them. I write here about what I learn along the way."
 
 STATIC_PATHS = ["images", "extra"]
 EXTRA_PATH_METADATA = {
