@@ -19,12 +19,14 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117">
 
 <!-- Canonical URL -->
+{# Pages that are neither a post nor a page (projects, archives, tags) have no url of their own in the context. #}
+{% set own_path = '' if output_file == 'index.html' else output_file|replace('.html', '') %}
 {% if article %}
 <link rel="canonical" href="{{ SITEURL }}/{{ article.url }}">
 {% elif page %}
 <link rel="canonical" href="{{ SITEURL }}/{{ page.url }}">
 {% else %}
-<link rel="canonical" href="{{ SITEURL }}/">
+<link rel="canonical" href="{{ SITEURL }}/{{ own_path }}">
 {% endif %}
 
 <!-- Primary Meta Tags -->
@@ -63,7 +65,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ SITENAME }}">
 <meta property="og:description" content="{{ SITE_DESCRIPTION }}">
-<meta property="og:url" content="{{ SITEURL }}/">
+<meta property="og:url" content="{{ SITEURL }}/{{ own_path }}">
 {% endif %}
 <meta property="og:site_name" content="{{ SITENAME }}">
 <meta property="og:locale" content="{{ 'tr_TR' if article and article.lang == 'tr' else OG_LOCALE }}">
@@ -140,6 +142,22 @@
         "@id": "{{ SITEURL }}/{{ article.url }}"
     }
 }
+{% elif page and page.slug == 'about' %}
+{
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": "{{ SITEURL }}/{{ page.url }}",
+    "mainEntity": {
+        "@type": "Person",
+        "name": "{{ AUTHOR }}",
+        "url": "{{ SITEURL }}/",
+        "jobTitle": "{{ JOB_TITLE }}",
+        "description": "{{ page.summary|striptags }}",
+        "worksFor": {"@type": "Organization", "name": "Logo Yazılım", "url": "https://www.logo.com.tr/"},
+        "alumniOf": {"@type": "CollegeOrUniversity", "name": "Gebze Technical University"},
+        "sameAs": [{% for name, url in SOCIAL %}"{{ url }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+    }
+}
 {% elif page %}
 {
     "@context": "https://schema.org",
@@ -163,7 +181,7 @@
         "@type": "Person",
         "name": "{{ AUTHOR }}",
         "url": "{{ SITEURL }}/",
-        "jobTitle": "Senior AI Engineer & Data Scientist"{% if SOCIAL %},
+        "jobTitle": "{{ JOB_TITLE }}"{% if SOCIAL %},
         "sameAs": [{% for name, url in SOCIAL %}"{{ url }}"{% if not loop.last %}, {% endif %}{% endfor %}]{% endif %}
     }
 }

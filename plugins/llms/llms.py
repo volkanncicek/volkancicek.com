@@ -18,7 +18,6 @@ from pelican import contents, signals
 _HTML_TAG = re.compile(r"<[^>]+>")
 _TRAILING_SPACE = re.compile(r"[ \t]+\n")
 _BLANK_RUN = re.compile(r"\n{3,}")
-_LEADING_HEADING = re.compile(r"\A#\s+.*?\n+")
 _HEADING_LINE = re.compile(r"^#{1,5}(?= )", re.MULTILINE)
 
 
@@ -90,10 +89,7 @@ class LLMSGenerator:
         content = _TRAILING_SPACE.sub("\n", content)
         content = _BLANK_RUN.sub("\n\n", content)
 
-        # The page opens with its own "About Me" H1, which would sit under the "## About" heading this plugin already wrote.
-        content = _LEADING_HEADING.sub("", content).strip()
-
-        # Demote what is left by one level. The page's own H2s would otherwise rank equal to this file's "## About" and "## Blog Posts", reading as site sections rather than parts of the about page.
+        # Demote the headings by one level. The page's own H2s would otherwise rank equal to this file's "## About" and "## Blog Posts", reading as site sections rather than parts of the about page.
         return _HEADING_LINE.sub(r"#\g<0>", content)
 
     def _format_entry(self, item: contents.Content) -> str:

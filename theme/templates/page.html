@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ page.title }} - {{ SITENAME }}{% endblock %}
+{% block title %}{{ page.title }} - {{ JOB_TITLE if page.slug == 'about' else SITENAME }}{% endblock %}
 
 {% block content %}
 <article class="page">
