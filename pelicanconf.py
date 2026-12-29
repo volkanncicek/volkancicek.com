@@ -59,12 +59,6 @@ PROJECTS = (
         "status": "active",
     },
     {
-        "name": "LiteLLM Supply Chain Audit",
-        "description": "Standalone CLI that audits a machine for traces of the March 2026 LiteLLM PyPI compromise: the known-bad releases, the injected .pth file, and the attacker's callback host.",
-        "url": "https://github.com/volkanncicek/litellm-supply-chain-audit",
-        "status": "completed",
-    },
-    {
         "name": "xiaomi-lightbar",
         "description": "ESPHome light component for the Xiaomi monitor light bar (MJGJD01YL) over an nRF24 radio.",
         "url": "https://github.com/volkanncicek/xiaomi-lightbar",
