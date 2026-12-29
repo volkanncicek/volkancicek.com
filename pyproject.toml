@@ -1,0 +1,27 @@
+[project]
+name = "volkancicek-com"
+version = "0"
+description = "Personal website and blog, built with Pelican."
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "markdownify>=0.11.0",
+    "pelican-image-process>=3.4.0",
+    "pelican-neighbors>=1.2.0",
+    "pelican-series>=3.0.1",
+    "pelican-sitemap>=1.1.0",
+    "pelican[markdown]>=4.11.0",
+    "typogrify>=2.0.7",
+]
+
+[dependency-groups]
+dev = [
+    "prek>=0.6.2",
+    "pyright[nodejs]>=1.1.414",
+    "ruff>=0.17.8",
+    "ty>=1.5",
+]
+
+# A site that is built, never installed: uv only manages its environment.
+[tool.uv]
+package = false

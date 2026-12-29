@@ -12,9 +12,8 @@ Personal website and blog built with [Pelican](https://getpelican.com/).
 ### Setup
 
 ```bash
-# Create virtual environment and install dependencies
-uv venv
-uv pip install -r requirements.txt
+# Create the virtual environment and install the locked dependencies
+uv sync
 ```
 
 ### Development
@@ -22,9 +21,6 @@ uv pip install -r requirements.txt
 ```bash
 # Start development server with live reload
 uv run pelican --listen --autoreload
-
-# Or using invoke tasks
-uv run invoke livereload
 ```
 
 The site will be available at `http://localhost:8000`.
@@ -60,7 +56,8 @@ volkancicek.com/
 ├── output/             # Generated site (git ignored)
 ├── pelicanconf.py      # Development config
 ├── publishconf.py      # Production config
-└── requirements.txt    # Python dependencies
+├── pyproject.toml      # Dependencies and tool settings
+└── uv.lock             # The exact versions every build installs
 ```
 
 ## Writing Content
@@ -132,11 +129,12 @@ The DMARC record deliberately carries no `rua`/`ruf` reporting addresses. It use
 | Setting | Value |
 |---------|-------|
 | Build system version | `3` |
-| Build command | `pip install pelican[markdown] && pelican content -s publishconf.py` |
+| Build command | `pip install uv && uv run --locked --no-dev pelican content -s publishconf.py --fatal warnings` |
+| Build variable | `SKIP_DEPENDENCY_INSTALL` = `1` |
 | Build output directory | `output` |
 | Root directory | `/` |
 
-Before the build command runs, Pages installs `requirements.txt` itself, with the Python version taken from `.python-version`; no `PYTHON_VERSION` variable is set on the project. The `pip install` at the front of the build command is therefore a no-op. A failed build is not deployed, so every push to `main` is build-checked without a separate CI workflow.
+Pages does not ship uv, so the build command installs it, and uv then installs exactly what `uv.lock` pins on the Python that `.python-version` names. `SKIP_DEPENDENCY_INSTALL` stops Pages from running an install of its own first. A failed build is not deployed, so the live site stays on the last good one.
 
 ### Zone settings that matter
 
