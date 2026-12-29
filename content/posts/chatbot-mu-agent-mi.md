@@ -5,7 +5,7 @@ Tags: yapay-zeka, agent, chatbot, rag, mcp, llm
 Slug: chatbot-mu-agent-mi
 Lang: tr
 Series: Vibe Coding'den Agentic AI'a
-Summary: "Agent" kelimesi her yerde: ürün sayfalarında, iş ilanlarında, LinkedIn paylaşımlarında. Ama çoğu zaman altına bakınca görünen şey daha akıllı bir chatbot. İkisi arasındaki fark ne, nasıl ayırt edersiniz?
+Summary: Agent nedir, chatbot'tan farkı ne? Ayırt etmek için tek soru yetiyor: elinizi çektiğinizde sistem çalışmaya devam ediyor mu?
 
 Her ürün sayfasında "AI agent" yazıyor. İş ilanları "agentic AI deneyimi" arıyor. Bir startup size "ajanımız var" diyor.
 

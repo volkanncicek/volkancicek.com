@@ -5,7 +5,7 @@ Tags: yapay-zeka, vibe-coding, agentic-engineering, llm
 Slug: vibe-codingden-ajanlar-cagina
 Lang: tr
 Series: Vibe Coding'den Agentic AI'a
-Summary: Andrej Karpathy "vibe coding"i tanımladıktan bir yıl sonra yeni bir terim önerdi: "agentic engineering." Yüzeyde sadece bir isim değişikliği gibi görünüyor. Ama altında çok daha köklü bir paradigma kayması var.
+Summary: Vibe coding nedir, agentic engineering'den farkı ne? Karpathy'nin bir yıl arayla önerdiği iki terim yalnızca isim değişikliği değil: LLM'e bir beden veriliyor.
 
 Şubat 2025'te Andrej Karpathy (OpenAI kurucu ortaklarından, eski Tesla AI direktörü) ["vibe coding"](https://x.com/karpathy/status/1886192184808149383) terimini popülerleştirdi. Fikir basitti: yapay zekaya ne istediğini söyle, kodu yazan o olsun. Kodu okuma. Umursama. Sadece çalışmasını izle.
 

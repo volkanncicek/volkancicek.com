@@ -6,7 +6,7 @@ Slug: agent-nerede-yasar
 Lang: tr
 Image: images/agent-nerede-yasar/hero.png
 Series: Vibe Coding'den Agentic AI'a
-Summary: Agent'ın ne olduğunu konuştuk. Peki bu şey nerede duruyor? Terminalde mi, bulutta mı, kurumsal bir SaaS'ın içinde mi? Cevap sandığınızdan önemli, çünkü agent'ın adresi kontrolün kimde ve verinin nereye gittiğini belirliyor.
+Summary: AI agent'ınız terminalde mi, bulutta mı, bir SaaS'ın içinde mi çalışıyor? Agent'ın adresi, kontrolün kimde olduğunu ve verinizin nereye gittiğini belirliyor.
 
 Bu yazıyı yazmaya başladığımda, beş ay önce yayımladığım bir yazıdaki linki düzeltmek zorunda kaldım.
 
