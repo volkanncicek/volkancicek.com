@@ -66,7 +66,7 @@
 <meta property="og:url" content="{{ SITEURL }}/">
 {% endif %}
 <meta property="og:site_name" content="{{ SITENAME }}">
-<meta property="og:locale" content="{{ OG_LOCALE|default('en_US') }}">
+<meta property="og:locale" content="{{ 'tr_TR' if article and article.lang == 'tr' else OG_LOCALE }}">
 {# article.image carries no SITEURL prefix: image_process rewrites this tag to the
    processed derivative and resolves the URL itself (see IMAGE_PROCESS_METADATA). #}
 {% if article and article.image %}

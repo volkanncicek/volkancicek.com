@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ DEFAULT_LANG }}">
+<html lang="{{ article.lang if article else DEFAULT_LANG }}">
 <head>
     <title>{% block title %}{{ SITENAME }}{% endblock %}</title>
     {% include "partials/head.html" %}

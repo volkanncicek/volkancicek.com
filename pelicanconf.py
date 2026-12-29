@@ -72,6 +72,9 @@ PROJECTS = (
 # URL settings — extensionless URLs, .html save paths (Cloudflare Pages serves both). Internal links / canonical / sitemap use the URL form that returns 200 directly, avoiding the 308 redirect Cloudflare Pages applies to *.html requests.
 ARTICLE_URL = "blog/{slug}"
 ARTICLE_SAVE_AS = "blog/{slug}.html"
+# Without these two, Pelican adds the language to the URL of every post whose `Lang` is not DEFAULT_LANG.
+ARTICLE_LANG_URL = ARTICLE_URL
+ARTICLE_LANG_SAVE_AS = ARTICLE_SAVE_AS
 PAGE_URL = "pages/{slug}"
 PAGE_SAVE_AS = "pages/{slug}.html"
 

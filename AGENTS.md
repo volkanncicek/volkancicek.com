@@ -36,7 +36,7 @@ Production builds use `publishconf.py`, not `pelicanconf.py`: building productio
 
 ### Content
 
-- `content/posts/*.md` — blog articles; required frontmatter: `Title`, `Date`, `Category`, `Tags`, `Slug`. Frontmatter and image conventions are in `STANDARDS.md`; the one that bites hardest is a missing `Slug`, which makes Pelican derive one from a Turkish title so the URL pattern breaks on non-ASCII characters
+- `content/posts/*.md` — blog articles; required frontmatter: `Title`, `Date`, `Category`, `Tags`, `Slug`, and `Lang: tr` on a Turkish post. Frontmatter and image conventions are in `STANDARDS.md`; the one that bites hardest is a missing `Slug`, which makes Pelican derive one from a Turkish title so the URL pattern breaks on non-ASCII characters
 - `content/pages/*.md` — static pages
 - `content/extra/` — files copied verbatim to site root (CV, robots.txt, favicons, `_headers`); anything dropped there becomes a top-level URL, so be careful with filenames
 - `content/images/<slug>/` — source images, committed at full resolution; `image_process` derives the served variants
