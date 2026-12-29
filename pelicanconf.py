@@ -20,7 +20,7 @@ CURRENT_YEAR = datetime.now(ZoneInfo(TIMEZONE)).year
 
 EMAIL = "volkanciicek@gmail.com"
 
-INTRO_TEXT = f"{JOB_TITLE} at Logo Yazılım. I build AI agents and LLM systems and run them in production: an assistant that answers customers' questions from their own ERP data, the GPU platform my colleagues code with, and agents for teams outside engineering. On the data science side, I work on forecasting and anomaly detection. I write here about what I learn along the way."
+INTRO_TEXT = f"{JOB_TITLE} at Logo Yazılım. I build AI agents and LLM systems that run in production, and I work on forecasting and anomaly detection. I write here about what I learn along the way."
 
 STATIC_PATHS = ["images", "extra"]
 EXTRA_PATH_METADATA = {

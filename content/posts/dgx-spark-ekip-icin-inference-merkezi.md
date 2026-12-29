@@ -5,7 +5,7 @@ Tags: yapay-zeka, dgx-spark, vllm, litellm, self-hosted
 Slug: dgx-spark-ekip-icin-inference-merkezi
 Lang: tr
 Image: images/dgx-spark-ekip-icin-inference-merkezi/hero.jpeg
-Summary: "Elimizde böyle bir cihaz var, neler yapabiliriz?" diye başlayan bir deneme: tek NVIDIA DGX Spark üzerinde chat için Ollama, coding için vLLM + LiteLLM gateway, üstüne monitoring. Ve asıl mesaj: bu kutu nihai inference merkezi değil, o merkezi doğru boyutlandırmak için talebi ölçen pilot platform.
+Summary: NVIDIA DGX Spark nedir, bir ekibin ne işine yarar? Chat için Ollama, coding ajanları için vLLM ve LiteLLM kurduk: neye yetiyor, nerede sınıra dayanıyor?
 
 ![Masamdaki NVIDIA DGX Spark]({static}/images/dgx-spark-ekip-icin-inference-merkezi/hero.jpeg){: .image-process-article width=2551 height=1913}
 
