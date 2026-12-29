@@ -37,7 +37,7 @@ uv run pelican content -s publishconf.py
 
 ## Project Structure
 
-```
+```text
 volkancicek.com/
 ├── content/
 │   ├── extra/          # Copied verbatim to site root (robots.txt, cv.pdf, favicons, _headers)
@@ -107,7 +107,7 @@ Your content here...
 DNS records (Cloudflare → DNS → Records):
 
 | Type | Name | Content | Proxy | Purpose |
-|------|------|---------|-------|---------|
+| ------ | ------ | --------- | ------- | --------- |
 | CNAME | `volkancicek.com` | `volkancicek.pages.dev` | Proxied | Apex → Cloudflare Pages origin |
 | CNAME | `www` | `volkancicek.com` | Proxied | Caught by Redirect Rule → apex (see below) |
 | TXT | `volkancicek.com` | `v=spf1 -all` | DNS only | SPF: no server is authorised to send mail from this domain |
@@ -127,7 +127,7 @@ The DMARC record deliberately carries no `rua`/`ruf` reporting addresses. It use
 - **Build settings:**
 
 | Setting | Value |
-|---------|-------|
+| --------- | ------- |
 | Build system version | `3` |
 | Build command | `pip install uv && uv run --locked --no-dev pelican content -s publishconf.py --fatal warnings` |
 | Build variable | `SKIP_DEPENDENCY_INSTALL` = `1` |
@@ -141,7 +141,7 @@ Pages does not ship uv, so the build command installs it, and uv then installs e
 Most of the zone runs on defaults. These are the ones that were changed deliberately or that must not drift:
 
 | Setting | Value | Why |
-|---|---|---|
+| --- | --- | --- |
 | SSL/TLS mode | `Full (strict)` | Validates the origin certificate rather than merely encrypting to it |
 | Minimum TLS version | `1.2` | The default is 1.0; TLS 1.0 and 1.1 are deprecated |
 | **Rocket Loader** | **Off** | Leave it off. It rewrites page scripts and injects an inline one, which `script-src 'self'` blocks — a silent breakage with no build error |
