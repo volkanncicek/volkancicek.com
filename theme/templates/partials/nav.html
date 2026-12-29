@@ -3,8 +3,5 @@
     <a href="{{ SITEURL }}/projects" class="{% if output_file == 'projects.html' %}active{% endif %}">projects</a>
     <a href="{{ SITEURL }}/cv.pdf" target="_blank">cv</a>
     <a href="{{ SITEURL }}/archives" class="{% if output_file == 'archives.html' %}active{% endif %}">archive</a>
-    {% for title, link in MENUITEMS %}
-    <a href="{{ link }}">{{ title }}</a>
-    {% endfor %}
     <a href="{{ SITEURL }}/pages/about" class="{% if page and page.slug == 'about' %}active{% endif %}">about</a>
 </nav>

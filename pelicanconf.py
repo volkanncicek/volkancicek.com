@@ -12,7 +12,6 @@ PATH = "content"
 OUTPUT_PATH = "output/"
 THEME = "./theme"
 
-# Content paths
 PAGE_PATHS = ["pages"]
 ARTICLE_PATHS = ["posts"]
 
@@ -20,13 +19,10 @@ TIMEZONE = "Europe/Istanbul"
 DEFAULT_LANG = "en"
 CURRENT_YEAR = datetime.now(ZoneInfo(TIMEZONE)).year
 
-# Contact
 EMAIL = "volkanciicek@gmail.com"
 
-# Intro text for homepage
 INTRO_TEXT = "Senior AI Engineer & Data Scientist with a Mathematics background. I work at the intersection of Generative AI, LLMs, RAG systems, and MLOps — turning complex AI ideas into production-ready solutions."
 
-# Static files (CV, etc.)
 STATIC_PATHS = ["images", "extra"]
 EXTRA_PATH_METADATA = {
     "extra/cv.pdf": {"path": "cv.pdf"},
@@ -79,7 +75,7 @@ ARTICLE_SAVE_AS = "blog/{slug}.html"
 PAGE_URL = "pages/{slug}"
 PAGE_SAVE_AS = "pages/{slug}.html"
 
-# Tag/category hub pages — generated with extensionless URLs matching the article URL pattern (no .html suffix → no Cloudflare 308 redirect when pills are clicked). These pages get `noindex` via the robots meta tag in head.html (rendered when the page is `category` or `tag`) so Google ignores them while post counts are thin. Re-evaluate once each tag/category has 5+ substantial posts: remove the noindex branch in head.html and the `^tag/`/`^category/` lines in SITEMAP.exclude below.
+# Tag and category pages use extensionless URLs like the articles, so a click on a pill does not go through Cloudflare's 308 redirect. head.html marks them `noindex` and SITEMAP leaves them out while they hold too few posts; BACKLOG.md says when that ends.
 CATEGORY_URL = "category/{slug}"
 CATEGORY_SAVE_AS = "category/{slug}.html"
 TAG_URL = "tag/{slug}"
@@ -97,11 +93,6 @@ PROJECTS_SAVE_AS = "projects.html"
 TEMPLATE_PAGES = {
     "404.html": "404.html",
 }
-
-# Menu settings
-DISPLAY_PAGES_ON_MENU = True
-DISPLAY_CATEGORIES_ON_MENU = False
-MENUITEMS = ()
 
 # Feeds are off in development; publishconf.py turns the Atom ones on
 FEED_ALL_ATOM = None
@@ -129,20 +120,11 @@ GOOGLE_SITE_VERIFICATION = ""
 # Bing Webmaster Tools → Site → Verify Ownership → Meta tag
 BING_SITE_VERIFICATION = ""
 
-# Posts per page
 DEFAULT_PAGINATION = 10
-
-# Summary settings
-SUMMARY_MAX_LENGTH = 50
-
-# Caching is off so an edited template or plugin always shows
-CACHE_CONTENT = False
-LOAD_CONTENT_CACHE = False
 
 # Document-relative URLs, so the local build works from any address
 RELATIVE_URLS = True
 
-# Plugins
 PLUGIN_PATHS = ["plugins"]
 PLUGINS = [
     "sitemap",
@@ -189,7 +171,6 @@ MARKDOWN = {
 # Typography enhancements (smart quotes, etc.)
 TYPOGRIFY = True
 
-# Analytics
 GOAT_COUNTER = "volkancicek"
 
 # Sitemap settings — keep only content URLs (homepage, about page, blog posts). Plugin matches `exclude` regex against path-relative URLs (no leading slash for direct templates) and against obj.url for articles/pages. Nav-only index pages (archives, projects) are reached via internal links from every page — they don't need to be in the sitemap.
