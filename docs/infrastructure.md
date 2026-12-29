@@ -65,7 +65,7 @@ Most of the zone runs on defaults. These are the ones that were changed delibera
 ## Predecessor site (kept alive as a redirect)
 
 - **Repo:** [`volkanncicek/volkanncicek.github.io`](https://github.com/volkanncicek/volkanncicek.github.io) (branch: `master`)
-- **Hosting:** GitHub Pages (workflow `.github/workflows/static.yml`)
+- **Hosting:** GitHub Pages, built from `master` (no workflow)
 - **Behaviour:** `index.html` + `404.html` are tiny stubs that send all traffic to `https://volkancicek.com/` via `<meta http-equiv="refresh">`, JS `location.replace`, and `<link rel="canonical">`. Zero ongoing maintenance.
 - **Why kept:** Preserves old links from CV / LinkedIn / search index without losing SEO equity.
 
