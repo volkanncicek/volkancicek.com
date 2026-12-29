@@ -47,6 +47,12 @@ PROJECTS = (
         "status": "active",
     },
     {
+        "name": "keyexec",
+        "description": "Keeps MCP server tokens in the OS credential store and injects them only at launch, so they never sit in a config file in plaintext.",
+        "url": "https://github.com/volkanncicek/keyexec",
+        "status": "active",
+    },
+    {
         "name": "claude-code-workspaces",
         "description": "Save, restore and manage Claude Code sessions as named workspaces. Windows Terminal native.",
         "url": "https://github.com/volkanncicek/claude-code-workspaces",
@@ -63,12 +69,6 @@ PROJECTS = (
         "description": "ESPHome light component for the Xiaomi monitor light bar (MJGJD01YL) over an nRF24 radio.",
         "url": "https://github.com/volkanncicek/xiaomi-lightbar",
         "status": "active",
-    },
-    {
-        "name": "Input Lock",
-        "description": "A desktop app that temporarily locks your keyboard and mouse input. Perfect for cleaning breaks or preventing accidental input.",
-        "url": "https://github.com/volkanncicek/input-lock",
-        "status": "completed",
     },
 )
 
