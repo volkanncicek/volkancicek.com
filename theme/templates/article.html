@@ -2,10 +2,6 @@
 
 {% block title %}{{ article.title|striptags }} - {{ SITENAME }}{% endblock %}
 
-{% block description %}{{ article.summary|striptags|truncate(160) }}{% endblock %}
-
-{% block og_title %}{{ article.title|striptags }}{% endblock %}
-
 {% block content %}
 <article class="article">
     <header class="article-header">
@@ -49,14 +45,6 @@
         {{ article.content }}
     </div>
 
-    {% if article.translations %}
-    <div class="translations">
-        <span>Available in:</span>
-        {% for translation in article.translations %}
-        <a href="{{ SITEURL }}/{{ translation.url }}">{{ translation.lang }}</a>
-        {% endfor %}
-    </div>
-    {% endif %}
 </article>
 
 {% if article.prev_article or article.next_article %}
