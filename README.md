@@ -123,7 +123,7 @@ The DMARC record deliberately carries no `rua`/`ruf` reporting addresses. It use
 
 - **Project name:** `volkancicek` (origin at `volkancicek.pages.dev`)
 - **Connected repo:** [`volkanncicek/volkancicek.com`](https://github.com/volkanncicek/volkancicek.com) (branch: `main`)
-- **Auto-deploy:** every push to `main` triggers a build via Cloudflare Pages' GitHub integration (no GitHub Actions involved on this repo).
+- **Auto-deploy:** every push to `main` triggers a production build and every other branch a preview build, via Cloudflare Pages' GitHub integration. GitHub Actions only runs the checks.
 - **Build settings:**
 
 | Setting | Value |
@@ -200,4 +200,4 @@ Privacy-friendly, cookieless web analytics via [GoatCounter](https://www.goatcou
 
 ## License
 
-Content © Volkan Çiçek. All rights reserved.
+Content © Volkan Çiçek, all rights reserved. The theme, the plugins and the rest of the code are under the MIT License; `LICENSE` draws the line between the two.
